@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yazs UI App</title>
+  <style>
+    :root {
+      --hui: #ccc;
+      --danhui: #f0f0f0;
+      --bai: #fff;
+    }
+
+    html,
+    body,
+    #app {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f7f7;
+    }
+
+    .outer {
+      width: 99vw;
+      height: 99vh;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    button {
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--danhui);
+      border: 1px solid var(--hui);
+      cursor: pointer;
+    }
+
+    .file-name-li {
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .file-name-li:hover:not(.selected) {
+      background-color: #eee;
+    }
+
+    .file-name-li.selected {
+      background-color: #ddd;
+    }
+
+    .article .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      justify-content: flex-end;
+      border-top: 1px solid var(--hui);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-rows: 10vh 1fr 10vh;
+      height: 100%;
+      width: 100%;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      gap: 1rem;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    footer,
+    header {
+      width: 100%;
+      border: 1px solid var(--hui);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    header .header-actions {
+      display: flex;
+      width: 100%;
+      padding: 0 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .header-actions button {
+      margin: 0 0.5rem;
+    }
+
+    .file-manager {
+      border: 1px solid var(--hui);
+      padding: 1rem;
+    }
+
+    li {
+      list-style: none;
+    }
+
+    textarea {
+      border: none;
+      outline: none;
+      resize: none;
+      box-shadow: none;
+    }
+
+    textarea:hover {
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .article {
+      border: 1px solid var(--hui);
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--hui);
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mode-switch select {
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--hui);
+      background-color: var(--bai);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-switch select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(86, 156, 214, 0.3);
+    }
+
+    .code-editor,
+    .preview {
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div class="outer">
+      <div class="layout">
+        <header>
+          <div class="header-actions">
+            <div>
+              <span style="font-weight: bold; margin-right: 1rem;">Yazs Powered</span>
+              <button>Action 1</button>
+              <button>Action 2</button>
+              <button>Action 3</button>
+              <span style="margin-left: 1rem;">
+                Console Input: <input type="text" />
+              </span>
+            </div>
+            <div>
+              <button>Login</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container">
+          <aside class="file-manager">
+            <h2>Files</h2>
+            <ul id="file-list">
+              <li class="file-name-li selected">> index.html</li>
+              <li class="file-name-li">> main.js</li>
+              <li class="file-name-li">> style.css</li>
+            </ul>
+          </aside>
+
+          <article class="article">
+            <h2>Document</h2>
+            <div id="document-content" style="flex: 1;">
+              <p>Select a file to read or edit its content.</p>
+            </div>
+            <div class="toolbar">
+              <button id="edit-btn">Edit</button>
+              <button>Save</button>
+            </div>
+          </article>
+
+          <section class="workspace">
+            <div class="mode-switch">
+              <select name="mode" id="mode-select">
+                <option value="js">JS</option>
+                <option value="html">HTML</option>
+              </select>
+            </div>
+            <textarea class="code-editor" placeholder="Type your code here..."></textarea>
+            <div class="preview">
+              <p class="preview-placeholder">Preview Area</p>
+            </div>
+          </section>
+        </main>
+
+        <footer>© 2025 Yazs Lab. All Rights Reserved.</footer>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

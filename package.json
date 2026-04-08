@@ -1,0 +1,31 @@
+{
+  "name": "auto-yazs-ui-cli",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "yazs-ui": "bin/cli.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yazs-17/auto-yazs-ui-cli.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Yazs-17/auto-yazs-ui-cli/issues"
+  },
+  "homepage": "https://github.com/Yazs-17/auto-yazs-ui-cli#readme",
+  "description": "",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "fs-extra": "^11.3.4",
+    "mri": "^1.2.0",
+    "picojs": "^1.0.0",
+    "prompts": "^2.4.2"
+  }
+}
